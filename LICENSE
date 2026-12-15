@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Genshinbro101
+Copyright (c) 2026 Kunkun contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+注意：上面的 MIT 只覆盖本仓库的**代码**（网页查看器、流水线脚本）。
+
+3D 模型与贴图的授权不适用 MIT，见 README 的「素材与授权」一节，
+并按底模原作者的规约（注明出处 + 成果开源）使用。
