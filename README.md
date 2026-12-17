@@ -18,19 +18,37 @@
 ```
 dsh-Real-time interaction/
   index.html                  查看器（单文件）
-  js/
-    three.module.js           three.js
-    three-vrm.module.js       three-vrm
-    cannon-es.js
-    skirt-physics.js          裙摆物理
-    jsm/loaders/GLTFLoader.js
-    jsm/utils/BufferGeometryUtils.js
+  js/                         three.js / three-vrm / cannon-es / 裙摆物理 / GLTFLoader
   models/kunkun.vrm.enc       模型（加密，页面内解密）
   serve.py                    本地服务（/__say、/__persona、/__touch 等接口）
-  webchat-bridge/             DSH 插件：设置页「网页会话」（可选安装，见下）
+  index.js                    DSH 插件（Host）：设置页后端 + 网页服务启停 + 触碰/聊天桥
+  client.js                   DSH 插件（Client）：「设置 → 网页会话」那一页界面
+  cordis.patch.yml            DSH 插件挂载补丁
+  package.json                DSH 插件包描述（dsh.bundle / dsh.client）
+  webchat-sentinel.ps1        网页聊天哨兵（盯 chat.json，写唤醒文件）
 ```
 
-## 快速开始
+## 安装（作为 DSH 插件，推荐）
+
+本仓库本身就是一个 DeepSeek Harness（DSH）插件包（`package.json` 声明了 `dsh.bundle` / `dsh.client`）。装上之后「设置」里会多出一页 **「网页会话」**，网页本体也一起带来：
+
+1. 在 DSH 的插件市场（Discover）搜 `dsh-real-time-interaction`（收录后）；或命令行：
+   `dsh plugin add https://github.com/Genshinbro101/dsh-Real-time-interaction`
+2. 重启 DSH（或等它热载入完成）
+3. 打开「设置 → 网页会话」→ 点「启动网页服务」（默认端口 8081）
+4. 浏览器打开 `http://127.0.0.1:8081/index.html`；手机在同一局域网时打开设置页里显示的局域网地址
+
+设置页里能调：
+
+- 投递到哪个会话（自动 / 手动）
+- 网页服务：启动 / 重启、端口、允许局域网访问
+- 角色名字、角色人格（默认 / 病娇 / 可爱 / 御姐 / 傲娇）
+- 实时互动（触碰反馈）：默认 / 完全实时 / 关闭
+- 投递方式（插话 / 排队）与轮询间隔
+
+如果「网页服务」找不到页面目录，设环境变量 `WEBCHAT_DIR` 指向本仓库目录（里面要有 `index.html` 和 `serve.py`）。
+
+## 只当网页用（不装 DSH 插件）
 
 用任意静态服务器目录指向本文件夹即可（不需要构建）：
 
@@ -41,20 +59,7 @@ python -m http.server 8080
 浏览器打开 `http://127.0.0.1:8080/`。
 手机同局域网访问 `http://<电脑IP>:8080/`。
 
-## 设置页（DSH 插件 webchat-bridge）
-
-`webchat-bridge/` 是给 DeepSeek Harness 的设置页插件，装上之后「设置」里会多出一页 **「网页会话」**：
-
-- 投递到哪个会话（自动 / 手动）
-- 网页服务：启动 / 重启、端口（默认 8081）、允许局域网访问
-- 角色名字、角色人格（默认 / 病娇 / 可爱 / 御姐 / 傲娇）
-- 实时互动（触碰反馈）：默认 / 完全实时 / 关闭
-- 投递方式（插话 / 排队）与轮询间隔
-
-安装：把 `webchat-bridge` 文件夹放进你的 DSH profile 的 `node_modules/@local/webchat-bridge`（或按 DSH 的本地插件方式载入），重启 DSH 即可。
-如果「网页服务」找不到页面目录，设环境变量 `WEBCHAT_DIR` 指向本目录（里面要有 `index.html` 和 `serve.py`）。
-
-不装这个插件也能用静态服务器跑网页本体，只是没有这一页设置。
+这种方式没有「网页会话」设置页，也没有触碰/聊天桥接。
 
 ### 操作
 

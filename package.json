@@ -1,0 +1,54 @@
+{
+  "name": "dsh-real-time-interaction",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness 插件 + 网页本体：实时互动 3D 角色网页（three.js + VRM），带设置页「网页会话」、本地网页服务、触碰互动与聊天桥接",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "vrm",
+    "three.js",
+    "3d-avatar",
+    "web-plugin"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "webchat-sentinel.ps1",
+    "serve.py",
+    "index.html",
+    "js",
+    "models",
+    "chat.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Genshinbro101/dsh-Real-time-interaction.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Genshinbro101/dsh-Real-time-interaction/issues"
+  },
+  "homepage": "https://github.com/Genshinbro101/dsh-Real-time-interaction#readme",
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}
