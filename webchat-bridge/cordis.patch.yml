@@ -1,3 +1,0 @@
-- insert:
-    - id: webchat-bridge
-      name: '@local/webchat-bridge'
