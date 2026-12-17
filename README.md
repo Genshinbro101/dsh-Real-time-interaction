@@ -26,6 +26,8 @@ dsh-Real-time interaction/
     jsm/loaders/GLTFLoader.js
     jsm/utils/BufferGeometryUtils.js
   models/kunkun.vrm.enc       模型（加密，页面内解密）
+  serve.py                    本地服务（/__say、/__persona、/__touch 等接口）
+  webchat-bridge/             DSH 插件：设置页「网页会话」（可选安装，见下）
 ```
 
 ## 快速开始
@@ -38,6 +40,21 @@ python -m http.server 8080
 
 浏览器打开 `http://127.0.0.1:8080/`。
 手机同局域网访问 `http://<电脑IP>:8080/`。
+
+## 设置页（DSH 插件 webchat-bridge）
+
+`webchat-bridge/` 是给 DeepSeek Harness 的设置页插件，装上之后「设置」里会多出一页 **「网页会话」**：
+
+- 投递到哪个会话（自动 / 手动）
+- 网页服务：启动 / 重启、端口（默认 8081）、允许局域网访问
+- 角色名字、角色人格（默认 / 病娇 / 可爱 / 御姐 / 傲娇）
+- 实时互动（触碰反馈）：默认 / 完全实时 / 关闭
+- 投递方式（插话 / 排队）与轮询间隔
+
+安装：把 `webchat-bridge` 文件夹放进你的 DSH profile 的 `node_modules/@local/webchat-bridge`（或按 DSH 的本地插件方式载入），重启 DSH 即可。
+如果「网页服务」找不到页面目录，设环境变量 `WEBCHAT_DIR` 指向本目录（里面要有 `index.html` 和 `serve.py`）。
+
+不装这个插件也能用静态服务器跑网页本体，只是没有这一页设置。
 
 ### 操作
 
